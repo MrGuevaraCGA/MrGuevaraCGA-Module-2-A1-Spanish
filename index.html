@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Español Transatlántico — Unit 2: School Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --paper: #fdfaf4;
+    --ink: #1a1208;
+    --ink2: #3d3222;
+    --muted: #9b8f7a;
+    --border: #ddd5c0;
+    --red: #c8392b;
+    --blue: #1d4e89;
+    --gold: #c9840a;
+    --green: #2d7a4f;
+    --ser: #1d4e89;
+    --estar: #c8392b;
+    --ser-bg: #e8f0f8;
+    --estar-bg: #fdf0ee;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* TOP BANNER */
+  .top-banner {
+    background: var(--ink);
+    color: var(--cream);
+    text-align: center;
+    padding: 0.5rem 1rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--paper);
+    border-bottom: 3px solid var(--ink);
+    padding: 1.5rem 2rem 0;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0;
+  }
+  .masthead {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .masthead .unit { color: var(--muted); font-size: 0.4em; font-weight: 400; display: block; font-style: italic; margin-bottom: 0.2em; }
+  .header-meta {
+    text-align: right;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    line-height: 1.8;
+    padding-top: 0.3rem;
+  }
+  .header-meta strong { color: var(--ink2); }
+
+  /* NAV TABS (newspaper section bar) */
+  nav {
+    border-top: 1px solid var(--border);
+    margin-top: 1rem;
+    display: flex;
+    overflow-x: auto;
+    gap: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 0.7rem 1.1rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: none;
+    background: none;
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active { color: var(--ink); border-bottom: 3px solid var(--ink); }
+
+  /* MAIN LAYOUT */
+  .page { display: none; }
+  .page.active { display: block; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem; }
+
+  /* HOME PAGE - NEWSPAPER GRID */
+  .newspaper-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+    gap: 0;
+    border: 1px solid var(--border);
+    background: var(--border);
+  }
+  .np-cell {
+    background: var(--paper);
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: background 0.15s;
+    border: none;
+  }
+  .np-cell:hover { background: #fffef9; }
+  .np-cell.hero-cell {
+    grid-column: 1 / 3;
+    grid-row: 1 / 2;
+    padding: 2rem;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .np-cell.side-cell { border-bottom: 1px solid var(--border); }
+  .np-cell.wide-cell { grid-column: 1 / 4; border-top: 1px solid var(--border); }
+  .np-section { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--red); font-weight: 700; margin-bottom: 0.5rem; }
+  .np-headline { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.5rem; letter-spacing: -0.01em; }
+  .hero-cell .np-headline { font-size: 2.4rem; }
+  .np-body { font-size: 0.82rem; color: var(--ink2); line-height: 1.65; }
+  .np-rule { border: none; border-top: 1px solid var(--border); margin: 0.8rem 0; }
+  .np-byline { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .roadmap-row {
+    display: flex; gap: 0;
+    border-top: 1px solid var(--border);
+    margin-top: 0;
+    background: var(--border);
+  }
+  .roadmap-step {
+    flex: 1;
+    background: var(--paper);
+    padding: 1.2rem 1.5rem;
+    margin-right: 1px;
+  }
+  .roadmap-step:last-child { margin-right: 0; }
+  .step-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; color: var(--border); line-height: 1; margin-bottom: 0.3rem; }
+  .step-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--red); margin-bottom: 0.2rem; font-weight: 700; }
+  .step-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.2rem; }
+  .step-desc { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+  /* CONTENT SECTIONS */
+  .section-header {
+    border-bottom: 3px double var(--ink);
+    padding-bottom: 0.8rem;
+    margin-bottom: 2rem;
+  }
+  .section-kicker { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.18em; color: var(--red); font-weight: 700; margin-bottom: 0.3rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+  .section-deck { font-size: 0.9rem; color: var(--ink2); margin-top: 0.4rem; line-height: 1.5; font-style: italic; }
+
+  /* CARDS */
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .card h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; }
+  .card h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--red); font-weight: 700; margin-bottom: 0.6rem; margin-top: 1rem; }
+  .card p { font-size: 0.88rem; line-height: 1.7; color: var(--ink2); margin-bottom: 0.8rem; }
+
+  /* SER vs ESTAR special */
+  .showdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 2px solid var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  .ser-col { background: var(--ser-bg); padding: 1.5rem; border-right: 2px solid var(--ink); }
+  .estar-col { background: var(--estar-bg); padding: 1.5rem; }
+  .showdown-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; margin-bottom: 0.4rem; }
+  .ser-col .showdown-label { color: var(--ser); }
+  .estar-col .showdown-label { color: var(--estar); }
+  .showdown-verb { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 900; margin-bottom: 0.3rem; }
+  .ser-col .showdown-verb { color: var(--ser); }
+  .estar-col .showdown-verb { color: var(--estar); }
+  .showdown-def { font-size: 0.82rem; color: var(--ink2); line-height: 1.6; font-style: italic; }
+  .showdown-examples { margin-top: 0.8rem; }
+  .ex { display: flex; gap: 0.5rem; align-items: flex-start; margin-bottom: 0.4rem; }
+  .ex .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 0.35rem; }
+  .ser-col .dot { background: var(--ser); }
+  .estar-col .dot { background: var(--estar); }
+  .ex p { font-size: 0.83rem; line-height: 1.5; color: var(--ink2); margin: 0; }
+  .ex p strong { color: var(--ink); }
+
+  /* TABLES */
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0; }
+  th { background: var(--ink); color: var(--cream); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 0.7rem 1rem; text-align: left; font-weight: 600; }
+  td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); color: var(--ink2); }
+  tr:last-child td { border: none; }
+  tr:nth-child(even) td { background: rgba(0,0,0,0.02); }
+  .es { color: var(--ink); font-weight: 600; font-family: 'Playfair Display', serif; font-style: italic; }
+
+  /* COLUMNS */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 1rem 0; }
+  .col-box { border: 1px solid var(--border); padding: 1.2rem; background: var(--paper); }
+  .col-box h4 { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--red); font-weight: 700; margin-bottom: 0.7rem; }
+  .col-box ul { list-style: none; }
+  .col-box ul li { font-size: 0.85rem; padding: 0.3rem 0; border-bottom: 1px solid var(--border); color: var(--ink2); }
+  .col-box ul li:last-child { border: none; }
+  .col-box ul li strong { color: var(--ink); }
+
+  /* CALLOUT */
+  .callout { border-left: 4px solid var(--gold); background: #fdf8ed; padding: 1.2rem 1.4rem; margin: 1rem 0; }
+  .callout p { font-size: 0.85rem; line-height: 1.65; color: var(--ink2); margin: 0; }
+  .callout strong { color: var(--ink); }
+  .callout.blue { border-left-color: var(--blue); background: #f0f4fa; }
+  .callout.green { border-left-color: var(--green); background: #f0f8f4; }
+
+  /* DANGER ZONE */
+  .danger-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--ink); border: 2px solid var(--ink); margin: 1rem 0; }
+  .danger-col { padding: 1.2rem; }
+  .danger-col.ser { background: #dbe9f7; }
+  .danger-col.estar { background: #fae5e3; }
+  .danger-tag { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; margin-bottom: 0.4rem; }
+  .ser .danger-tag { color: var(--ser); }
+  .estar .danger-tag { color: var(--estar); }
+  .danger-phrase { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; font-weight: 700; margin-bottom: 0.2rem; }
+  .danger-meaning { font-size: 0.8rem; color: var(--ink2); }
+
+  /* PLACE acronym */
+  .place-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--ink); border: 2px solid var(--ink); margin: 1rem 0; }
+  .place-cell { background: var(--estar-bg); padding: 1rem; text-align: center; }
+  .place-letter { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; color: var(--estar); line-height: 1; }
+  .place-word { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink); font-weight: 700; margin-top: 0.2rem; }
+  .place-ex { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; font-style: italic; }
+
+  /* TENER idioms */
+  .idiom-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
+  .idiom-card { border: 1px solid var(--border); background: var(--paper); padding: 1rem; text-align: center; }
+  .idiom-emoji { font-size: 2rem; margin-bottom: 0.4rem; }
+  .idiom-es { font-family: 'Playfair Display', serif; font-size: 1rem; font-style: italic; font-weight: 700; color: var(--ink); }
+  .idiom-en { font-size: 0.75rem; color: var(--muted); margin-top: 0.2rem; }
+  .idiom-lit { font-size: 0.68rem; color: var(--border); margin-top: 0.1rem; font-style: italic; }
+
+  /* TIME */
+  .clock-examples { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1rem 0; }
+  .clock-card { border: 1px solid var(--border); padding: 1.2rem; text-align: center; background: var(--paper); }
+  .clock-time { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--blue); }
+  .clock-es { font-size: 0.88rem; font-weight: 600; margin-top: 0.3rem; color: var(--ink); }
+  .clock-note { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* DAYS */
+  .days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: var(--ink); border: 2px solid var(--ink); margin: 1rem 0; }
+  .day-cell { background: var(--paper); padding: 0.8rem 0.3rem; text-align: center; }
+  .day-name { font-weight: 700; font-size: 0.78rem; color: var(--ink); }
+  .day-origin { font-size: 0.62rem; color: var(--muted); margin-top: 0.2rem; font-style: italic; }
+
+  /* QUIZ */
+  .quiz-wrap { max-width: 680px; margin: 0 auto; }
+  .quiz-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  .quiz-meta-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; }
+  .score-pill { background: var(--ink); color: var(--cream); padding: 0.3rem 0.9rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.05em; }
+  .q-card { border: 2px solid var(--ink); background: var(--paper); padding: 1.8rem; margin-bottom: 1rem; }
+  .q-tag { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--red); font-weight: 700; margin-bottom: 0.5rem; }
+  .q-text { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 1.4rem; line-height: 1.35; }
+  .q-text .blank { border-bottom: 2px solid var(--ink); display: inline-block; min-width: 80px; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .opt {
+    padding: 0.85rem 1rem;
+    border: 1.5px solid var(--border);
+    background: var(--cream);
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink2);
+    transition: border-color 0.12s, background 0.12s;
+    text-align: left;
+  }
+  .opt:hover:not(.done) { border-color: var(--ink); color: var(--ink); background: var(--paper); }
+  .opt.correct { border-color: var(--green); background: #e8f6ee; color: var(--green); }
+  .opt.wrong { border-color: var(--red); background: #fdecea; color: var(--red); }
+  .opt.done { cursor: default; }
+  .q-exp { margin-top: 1rem; padding: 0.8rem 1rem; font-size: 0.82rem; line-height: 1.55; display: none; }
+  .q-exp.correct { display: block; background: #e8f6ee; color: #1a5c35; border-left: 3px solid var(--green); }
+  .q-exp.wrong { display: block; background: #fdecea; color: #8c1c10; border-left: 3px solid var(--red); }
+  .q-nav { display: flex; align-items: center; gap: 1rem; margin-top: 1.2rem; }
+  .btn { padding: 0.65rem 1.4rem; border: 2px solid var(--ink); cursor: pointer; font-size: 0.82rem; font-family: 'Space Grotesk', sans-serif; font-weight: 600; letter-spacing: 0.04em; background: var(--cream); color: var(--ink); transition: background 0.12s, color 0.12s; }
+  .btn:hover { background: var(--ink); color: var(--cream); }
+  .btn-fill { background: var(--ink); color: var(--cream); }
+  .btn-fill:hover { background: var(--ink2); }
+  .btn-red { border-color: var(--red); color: var(--red); }
+  .btn-red:hover { background: var(--red); color: white; }
+  .prog-bar { flex: 1; height: 6px; background: var(--border); }
+  .prog-fill { height: 100%; background: var(--ink); transition: width 0.3s; }
+  .q-count { font-size: 0.75rem; color: var(--muted); white-space: nowrap; }
+
+  /* FLASHCARDS */
+  .fc-layout { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+  .fc-filters { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+  .filter-btn { padding: 0.35rem 0.8rem; border: 1.5px solid var(--border); background: var(--cream); cursor: pointer; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); transition: all 0.12s; }
+  .filter-btn.on { border-color: var(--ink); background: var(--ink); color: var(--cream); }
+  .fc-box { width: 100%; max-width: 520px; height: 280px; perspective: 1000px; cursor: pointer; }
+  .fc-inner { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform 0.45s; }
+  .fc-box.flip .fc-inner { transform: rotateY(180deg); }
+  .fc-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border: 2px solid var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; }
+  .fc-front { background: var(--paper); }
+  .fc-back { background: var(--ink); color: var(--cream); transform: rotateY(180deg); }
+  .fc-cat { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 0.6rem; }
+  .fc-front .fc-cat { color: var(--red); }
+  .fc-back .fc-cat { color: rgba(255,255,255,0.5); }
+  .fc-word { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; text-align: center; line-height: 1.15; }
+  .fc-front .fc-word { color: var(--ink); font-style: italic; }
+  .fc-back .fc-word { color: var(--cream); }
+  .fc-sub { font-size: 0.8rem; margin-top: 0.5rem; text-align: center; }
+  .fc-front .fc-sub { color: var(--muted); }
+  .fc-back .fc-sub { color: rgba(255,255,255,0.6); }
+  .fc-tap { font-size: 0.68rem; color: var(--muted); }
+  .fc-controls { display: flex; gap: 0.8rem; align-items: center; }
+  .fc-cnt { font-size: 0.8rem; color: var(--muted); min-width: 60px; text-align: center; }
+
+  /* RESULT */
+  .result-card { border: 3px solid var(--ink); padding: 3rem; text-align: center; background: var(--paper); }
+  .result-score { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900; color: var(--ink); line-height: 1; }
+  .result-pct { font-size: 1.1rem; color: var(--muted); margin-top: 0.3rem; }
+  .result-msg { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-style: italic; margin: 1rem 0; }
+
+  /* CULTURE */
+  .school-table-wrap { overflow-x: auto; }
+  .factoid { border: 2px solid var(--gold); padding: 1.5rem; margin: 1rem 0; background: #fdf8ed; display: flex; gap: 1.2rem; align-items: flex-start; }
+  .factoid-icon { font-size: 2rem; flex-shrink: 0; }
+  .factoid-text h4 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.3rem; }
+  .factoid-text p { font-size: 0.83rem; color: var(--ink2); line-height: 1.6; margin: 0; }
+
+  /* QUESTION WORDS */
+  .q-words-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--ink); border: 2px solid var(--ink); margin: 1rem 0; }
+  .qw-cell { background: var(--paper); padding: 1.2rem; text-align: center; }
+  .qw-es { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-style: italic; font-weight: 700; color: var(--blue); }
+  .qw-en { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .page.active .card, .page.active .showdown, .page.active .section-header {
+    animation: fadeIn 0.3s ease both;
+  }
+  .page.active .card:nth-child(2) { animation-delay: 0.06s; }
+  .page.active .card:nth-child(3) { animation-delay: 0.12s; }
+
+  @media (max-width: 700px) {
+    .newspaper-grid { grid-template-columns: 1fr; }
+    .np-cell.hero-cell { grid-column: 1; }
+    .np-cell.wide-cell { grid-column: 1; }
+    .two-col { grid-template-columns: 1fr; }
+    .showdown { grid-template-columns: 1fr; }
+    .place-grid { grid-template-columns: repeat(3, 1fr); }
+    .idiom-grid { grid-template-columns: repeat(2, 1fr); }
+    .clock-examples { grid-template-columns: repeat(2, 1fr); }
+    .days-grid { grid-template-columns: repeat(4, 1fr); }
+    .q-words-grid { grid-template-columns: repeat(2, 1fr); }
+    .options { grid-template-columns: 1fr; }
+    header { padding: 1rem; }
+    .container { padding: 2rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-banner">Español Transatlántico &nbsp;·&nbsp; Unit 2 &nbsp;·&nbsp; A1/A2 &nbsp;·&nbsp; 10-Hour Module</div>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="masthead">
+        <span class="unit">Unit 2</span>
+        School Life &amp; The<br><em style="color:var(--red)">To Be</em> Showdown
+      </div>
+      <div class="header-meta">
+        <strong>Ser vs. Estar</strong><br>
+        Tener · Time · Culture<br>
+        Classroom Vocab<br>
+        <span style="color:var(--red)">★ Most critical topic in Spanish</span>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-tab active" onclick="showPage('home')">Home</button>
+      <button class="nav-tab" onclick="showPage('ser-estar')">Ser vs Estar</button>
+      <button class="nav-tab" onclick="showPage('tener')">Tener</button>
+      <button class="nav-tab" onclick="showPage('vocab')">Classroom Vocab</button>
+      <button class="nav-tab" onclick="showPage('time')">Time & Days</button>
+      <button class="nav-tab" onclick="showPage('culture')">Culture</button>
+      <button class="nav-tab" onclick="showPage('quiz')">Quiz</button>
+      <button class="nav-tab" onclick="showPage('flashcards')">Flashcards</button>
+    </nav>
+  </div>
+</header>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="container">
+    <div class="newspaper-grid">
+      <div class="np-cell hero-cell" onclick="showPage('ser-estar')" style="border-right:1px solid var(--border);border-bottom:1px solid var(--border)">
+        <div class="np-section">★ Lead Story · Grammar</div>
+        <div class="np-headline">Ser vs. Estar: Spanish splits "To Be" into two — and it changes everything</div>
+        <hr class="np-rule">
+        <div class="np-body">In English, we say "I am" for everything. In Spanish, two entirely different verbs handle the same job — and choosing the wrong one can completely change your meaning. <em>Es aburrido</em> (he's a boring person) vs <em>Está aburrido</em> (he's bored right now) — same word, opposite meanings.</div>
+        <div class="np-byline" style="margin-top:0.8rem">→ Click to study the full showdown</div>
+      </div>
+      <div class="np-cell side-cell" onclick="showPage('tener')" style="border-bottom:1px solid var(--border)">
+        <div class="np-section">Grammar</div>
+        <div class="np-headline">Tener: Spanish "has" your feelings covered</div>
+        <div class="np-body" style="margin-top:0.6rem;font-size:0.8rem">In Spanish you don't <em>be</em> hungry — you <em>have</em> hunger. Learn the irregular verb Tener and its essential idioms.</div>
+      </div>
+      <div class="np-cell" onclick="showPage('vocab')" style="border-bottom:1px solid var(--border)">
+        <div class="np-section">Vocabulary</div>
+        <div class="np-headline">Classroom Words, Two Accents</div>
+        <div class="np-body" style="margin-top:0.6rem;font-size:0.8rem">Spain calls it <em>el ordenador</em>. Latin America says <em>la computadora</em>. Same classroom, different words.</div>
+      </div>
+      <div class="np-cell" onclick="showPage('time')" style="border-bottom:1px solid var(--border)">
+        <div class="np-section">Vocabulary</div>
+        <div class="np-headline">¿Qué hora es? Telling Time in Spanish</div>
+        <div class="np-body" style="margin-top:0.5rem;font-size:0.8rem"><em>Es la una</em> but <em>Son las dos</em> — and the days of the week are named after planets.</div>
+      </div>
+      <div class="np-cell" onclick="showPage('culture')" style="border-bottom:1px solid var(--border)">
+        <div class="np-section">Culture</div>
+        <div class="np-headline">School Systems: ESO, Bachillerato & the Oldest University</div>
+        <div class="np-body" style="margin-top:0.5rem;font-size:0.8rem">Founded in 1218, Salamanca may be the world's oldest active university — and there's a lucky frog carved into its walls.</div>
+      </div>
+      <div class="np-cell wide-cell" style="padding:0; cursor:default; background: var(--cream);">
+        <div class="roadmap-row">
+          <div class="roadmap-step">
+            <div class="step-num">1</div>
+            <div class="step-label">Hours 1–3</div>
+            <div class="step-title">The Showdown</div>
+            <div class="step-desc">Mastering Ser vs. Estar — the most critical concept in Spanish.</div>
+          </div>
+          <div class="roadmap-step">
+            <div class="step-num">2</div>
+            <div class="step-label">Hours 4–7</div>
+            <div class="step-title">School Life</div>
+            <div class="step-desc">The verb Tener, classroom objects, and comparing school systems worldwide.</div>
+          </div>
+          <div class="roadmap-step">
+            <div class="step-num">3</div>
+            <div class="step-label">Hours 8–10</div>
+            <div class="step-title">Time & Culture</div>
+            <div class="step-desc">Schedules, telling time, and the real story behind the siesta.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SER VS ESTAR -->
+<div id="page-ser-estar" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Grammar · The Most Important Topic</div>
+      <div class="section-title">Ser vs. Estar</div>
+      <div class="section-deck">Both mean "to be" — but they live in completely different worlds.</div>
+    </div>
+
+    <div class="showdown">
+      <div class="ser-col">
+        <div class="showdown-label">SER → Who you ARE</div>
+        <div class="showdown-verb">SER</div>
+        <div class="showdown-def">Permanent identity, essential characteristics. Who you fundamentally <em>are</em>.</div>
+        <div class="showdown-examples">
+          <div class="ex"><div class="dot"></div><p><strong>Soy de Auckland.</strong> — I'm from Auckland (Origin)</p></div>
+          <div class="ex"><div class="dot"></div><p><strong>Es médico.</strong> — He's a doctor (Occupation)</p></div>
+          <div class="ex"><div class="dot"></div><p><strong>Son las tres.</strong> — It's three o'clock (Time)</p></div>
+          <div class="ex"><div class="dot"></div><p><strong>El coche es rojo.</strong> — The car is red (Description)</p></div>
+        </div>
+      </div>
+      <div class="estar-col">
+        <div class="showdown-label">ESTAR → How you ARE</div>
+        <div class="showdown-verb">ESTAR</div>
+        <div class="showdown-def">Temporary states, emotions, locations. How you <em>happen to be</em> right now.</div>
+        <div class="showdown-examples">
+          <div class="ex"><div class="dot"></div><p><strong>Estoy en la escuela.</strong> — I'm at school (Location)</p></div>
+          <div class="ex"><div class="dot"></div><p><strong>Ella está triste.</strong> — She is sad (Emotion)</p></div>
+          <div class="ex"><div class="dot"></div><p><strong>Estamos cansados.</strong> — We are tired (Condition)</p></div>
+          <div class="ex"><div class="dot"></div><p><strong>Está comiendo.</strong> — He is eating (Action)</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Conjugation: ESTAR</h2>
+      <div class="callout" style="margin-bottom:1rem"><p>⚠️ <strong>Watch out:</strong> Estar is irregular! The yo form is <em>estoy</em> (not "esto"), and most forms have written accents.</p></div>
+      <table>
+        <tr><th>Pronoun</th><th>Estar Form</th><th>Example</th><th>Translation</th></tr>
+        <tr><td>Yo</td><td class="es">Estoy</td><td>Yo estoy feliz.</td><td>I am happy.</td></tr>
+        <tr><td>Tú</td><td class="es">Estás</td><td>Tú estás en la escuela.</td><td>You are at school.</td></tr>
+        <tr><td>Él / Ella / Usted</td><td class="es">Está</td><td>Ella está enferma.</td><td>She is sick.</td></tr>
+        <tr><td>Nosotros</td><td class="es">Estamos</td><td>Estamos cansados.</td><td>We are tired.</td></tr>
+        <tr><td>Vosotros</td><td class="es">Estáis</td><td>Estáis jugando al fútbol.</td><td>You all are playing football.</td></tr>
+        <tr><td>Ellos / Ustedes</td><td class="es">Están</td><td>Ellos están en Madrid.</td><td>They are in Madrid.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>When to use ESTAR — P.L.A.C.E.</h2>
+      <div class="place-grid">
+        <div class="place-cell"><div class="place-letter">P</div><div class="place-word">Position</div><div class="place-ex">El gato está sentado.</div></div>
+        <div class="place-cell"><div class="place-letter">L</div><div class="place-word">Location</div><div class="place-ex">Madrid está en España.</div></div>
+        <div class="place-cell"><div class="place-letter">A</div><div class="place-word">Action</div><div class="place-ex">Estoy leyendo.</div></div>
+        <div class="place-cell"><div class="place-letter">C</div><div class="place-word">Condition</div><div class="place-ex">Está feliz.</div></div>
+        <div class="place-cell"><div class="place-letter">E</div><div class="place-word">Emotion</div><div class="place-ex">Estamos nerviosos.</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>⚠️ Danger Zone: Words That Change Meaning</h2>
+      <p style="margin-bottom:1rem">Some adjectives mean completely different things depending on which verb you use!</p>
+      <div class="danger-grid">
+        <div class="danger-col ser"><div class="danger-tag">SER (Permanent personality)</div><div class="danger-phrase">Es aburrido</div><div class="danger-meaning">He IS a boring person (that's who he is)</div></div>
+        <div class="danger-col estar"><div class="danger-tag">ESTAR (Current state)</div><div class="danger-phrase">Está aburrido</div><div class="danger-meaning">He IS bored (right now, might change)</div></div>
+        <div class="danger-col ser" style="border-top:1px solid var(--ink)"><div class="danger-tag">SER</div><div class="danger-phrase">Es listo</div><div class="danger-meaning">He is clever/smart (personality trait)</div></div>
+        <div class="danger-col estar" style="border-top:1px solid var(--ink)"><div class="danger-tag">ESTAR</div><div class="danger-phrase">Está listo</div><div class="danger-meaning">He is ready (to go — current state)</div></div>
+        <div class="danger-col ser" style="border-top:1px solid var(--ink)"><div class="danger-tag">SER</div><div class="danger-phrase">Es malo</div><div class="danger-meaning">He is a bad person (character)</div></div>
+        <div class="danger-col estar" style="border-top:1px solid var(--ink)"><div class="danger-tag">ESTAR</div><div class="danger-phrase">Está malo</div><div class="danger-meaning">He is sick/ill (right now)</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Practice: Ser or Estar?</h2>
+      <p>Think about each sentence and decide before revealing the answer.</p>
+      <table>
+        <tr><th>Sentence</th><th>Verb</th><th>Why</th></tr>
+        <tr><td>Son las tres de la tarde.</td><td class="es" style="color:var(--ser)">Son (Ser)</td><td>Time → D.O.C.T.O.R.</td></tr>
+        <tr><td>Mi casa _____ en el centro.</td><td class="es" style="color:var(--estar)">Está (Estar)</td><td>Location → P.L.A.C.E.</td></tr>
+        <tr><td>Nosotros _____ americanos.</td><td class="es" style="color:var(--ser)">Somos (Ser)</td><td>Origin/Nationality</td></tr>
+        <tr><td>Yo _____ muy cansado hoy.</td><td class="es" style="color:var(--estar)">Estoy (Estar)</td><td>Condition (temporary)</td></tr>
+        <tr><td>Ella _____ profesora.</td><td class="es" style="color:var(--ser)">Es (Ser)</td><td>Occupation → D.O.C.T.O.R.</td></tr>
+        <tr><td>¿Dónde _____ el baño?</td><td class="es" style="color:var(--estar)">Está (Estar)</td><td>Location → P.L.A.C.E.</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- TENER -->
+<div id="page-tener" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Grammar · Irregular Verb</div>
+      <div class="section-title">Tener — To Have</div>
+      <div class="section-deck">Another irregular verb with a "GO" in the yo form, and a stem change (e → ie).</div>
+    </div>
+
+    <div class="card">
+      <h2>Conjugation of Tener</h2>
+      <div class="callout blue"><p>🔑 <strong>Two irregularities to know:</strong> The yo form is <em>tengo</em> (the "GO" pattern), and tú/él forms have a vowel change: e → ie (<em>tienes, tiene</em>).</p></div>
+      <table>
+        <tr><th>Pronoun</th><th>Tener Form</th><th>Example</th><th>Translation</th></tr>
+        <tr><td>Yo</td><td class="es">Tengo</td><td>Yo tengo un perro.</td><td>I have a dog.</td></tr>
+        <tr><td>Tú</td><td class="es">Tienes</td><td>¿Tienes un lápiz?</td><td>Do you have a pencil?</td></tr>
+        <tr><td>Él / Ella / Usted</td><td class="es">Tiene</td><td>Él tiene clase ahora.</td><td>He has class now.</td></tr>
+        <tr><td>Nosotros</td><td class="es">Tenemos</td><td>Tenemos hambre.</td><td>We are hungry.</td></tr>
+        <tr><td>Vosotros</td><td class="es">Tenéis</td><td>¿Tenéis tiempo?</td><td>Do you all have time?</td></tr>
+        <tr><td>Ellos / Ustedes</td><td class="es">Tienen</td><td>Ellos tienen libros.</td><td>They have books.</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Tener Idioms — The Big Difference</h2>
+      <div class="callout green"><p>💡 In Spanish, you don't <em>be</em> hungry, tired, or scared. You <em>have</em> hunger, tiredness, and fear! This is a fundamental shift in how Spanish expresses bodily and emotional states.</p></div>
+      <div class="idiom-grid">
+        <div class="idiom-card"><div class="idiom-emoji">🍕</div><div class="idiom-es">Tener hambre</div><div class="idiom-en">To be hungry</div><div class="idiom-lit">(lit: to have hunger)</div></div>
+        <div class="idiom-card"><div class="idiom-emoji">💧</div><div class="idiom-es">Tener sed</div><div class="idiom-en">To be thirsty</div><div class="idiom-lit">(lit: to have thirst)</div></div>
+        <div class="idiom-card"><div class="idiom-emoji">🥶</div><div class="idiom-es">Tener frío</div><div class="idiom-en">To be cold</div><div class="idiom-lit">(lit: to have cold)</div></div>
+        <div class="idiom-card"><div class="idiom-emoji">🔥</div><div class="idiom-es">Tener calor</div><div class="idiom-en">To be hot</div><div class="idiom-lit">(lit: to have heat)</div></div>
+        <div class="idiom-card"><div class="idiom-emoji">😱</div><div class="idiom-es">Tener miedo</div><div class="idiom-en">To be scared</div><div class="idiom-lit">(lit: to have fear)</div></div>
+        <div class="idiom-card"><div class="idiom-emoji">😴</div><div class="idiom-es">Tener sueño</div><div class="idiom-en">To be sleepy</div><div class="idiom-lit">(lit: to have sleep)</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Using Tener in Sentences</h2>
+      <table>
+        <tr><th>Spanish</th><th>Literal Translation</th><th>Natural English</th></tr>
+        <tr><td class="es">Tengo hambre.</td><td>I have hunger.</td><td>I am hungry.</td></tr>
+        <tr><td class="es">¿Tienes frío?</td><td>Do you have cold?</td><td>Are you cold?</td></tr>
+        <tr><td class="es">Ella tiene miedo.</td><td>She has fear.</td><td>She is scared.</td></tr>
+        <tr><td class="es">No tenemos sed.</td><td>We don't have thirst.</td><td>We're not thirsty.</td></tr>
+        <tr><td class="es">Tengo clase de español.</td><td>I have Spanish class.</td><td>I have Spanish class. ✓</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CLASSROOM VOCAB -->
+<div id="page-vocab" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Vocabulary · Regional Differences</div>
+      <div class="section-title">The Classroom</div>
+      <div class="section-deck">The same objects, two different vocabularies — Spain vs Latin America.</div>
+    </div>
+
+    <div class="card">
+      <h2>Classroom Vocab Duel: Spain vs LatAm</h2>
+      <table>
+        <tr><th>Object</th><th>🇪🇸 Spain</th><th>🌎 Latin America</th></tr>
+        <tr><td>The Computer</td><td class="es">El Ordenador</td><td class="es">La Computadora</td></tr>
+        <tr><td>The Pen</td><td class="es">El Bolígrafo (Boli)</td><td class="es">La Pluma / El Lapicero</td></tr>
+        <tr><td>The Blackboard</td><td class="es">La Pizarra</td><td class="es">El Pizarrón</td></tr>
+        <tr><td>The Car</td><td class="es">El Coche</td><td class="es">El Carro / El Auto</td></tr>
+        <tr><td>The Apartment</td><td class="es">El Piso</td><td class="es">El Apartamento / El Depto.</td></tr>
+        <tr><td>Cool / Awesome</td><td class="es">Guay</td><td class="es">Chévere / Buena onda</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Essential Classroom Vocabulary</h2>
+      <div class="two-col">
+        <div class="col-box">
+          <h4>Objects (Los objetos)</h4>
+          <ul>
+            <li><strong>El libro</strong> — the book</li>
+            <li><strong>El cuaderno</strong> — the notebook</li>
+            <li><strong>El lápiz</strong> — the pencil</li>
+            <li><strong>La mochila</strong> — the backpack</li>
+            <li><strong>La mesa</strong> — the table/desk</li>
+            <li><strong>La silla</strong> — the chair</li>
+            <li><strong>La puerta</strong> — the door</li>
+            <li><strong>La ventana</strong> — the window</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <h4>People & Places (Personas y lugares)</h4>
+          <ul>
+            <li><strong>El/La profesor/a</strong> — the teacher</li>
+            <li><strong>El/La estudiante</strong> — the student</li>
+            <li><strong>La escuela</strong> — the school</li>
+            <li><strong>La clase</strong> — the class / classroom</li>
+            <li><strong>El examen</strong> — the exam</li>
+            <li><strong>La tarea</strong> — the homework</li>
+            <li><strong>El recreo</strong> — recess / break</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Question Words (Interrogativas)</h2>
+      <div class="q-words-grid">
+        <div class="qw-cell"><div class="qw-es">¿Quién?</div><div class="qw-en">Who?</div></div>
+        <div class="qw-cell"><div class="qw-es">¿Qué?</div><div class="qw-en">What?</div></div>
+        <div class="qw-cell"><div class="qw-es">¿Dónde?</div><div class="qw-en">Where?</div></div>
+        <div class="qw-cell"><div class="qw-es">¿Cuándo?</div><div class="qw-en">When?</div></div>
+        <div class="qw-cell"><div class="qw-es">¿Cómo?</div><div class="qw-en">How?</div></div>
+        <div class="qw-cell"><div class="qw-es">¿Por qué?</div><div class="qw-en">Why?</div></div>
+        <div class="qw-cell"><div class="qw-es">¿Cuál?</div><div class="qw-en">Which?</div></div>
+        <div class="qw-cell"><div class="qw-es">¿Cuánto?</div><div class="qw-en">How much?</div></div>
+      </div>
+      <div class="callout" style="margin-top:1rem"><p>📝 <strong>Note:</strong> All question words in Spanish have an accent mark (tilde). This distinguishes them from the same words used as conjunctions (e.g. <em>que</em> = that, <em>qué</em> = what?).</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- TIME & DAYS -->
+<div id="page-time" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Vocabulary · Time Expressions</div>
+      <div class="section-title">¿Qué hora es?</div>
+      <div class="section-deck">Telling time in Spanish — one singular rule changes everything.</div>
+    </div>
+
+    <div class="card">
+      <h2>The Core Rules of Telling Time</h2>
+      <div class="two-col">
+        <div class="col-box">
+          <h4>The Singular/Plural Rule</h4>
+          <ul>
+            <li><strong>Es la una</strong> — It's 1:00 (singular)</li>
+            <li><strong>Son las dos</strong> — It's 2:00 (plural)</li>
+            <li><strong>Son las tres</strong> — It's 3:00 (plural)</li>
+            <li>Only 1 o'clock uses <em>Es la una</em></li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <h4>Key Time Expressions</h4>
+          <ul>
+            <li><strong>y media</strong> — :30 (half past)</li>
+            <li><strong>y cuarto</strong> — :15 (quarter past)</li>
+            <li><strong>menos cuarto</strong> — :45 (quarter to)</li>
+            <li><strong>en punto</strong> — exactly / on the dot</li>
+          </ul>
+        </div>
+      </div>
+      <div class="clock-examples" style="margin-top:1.2rem">
+        <div class="clock-card"><div class="clock-time">1:00</div><div class="clock-es">Es la una.</div><div class="clock-note">Singular — only for 1</div></div>
+        <div class="clock-card"><div class="clock-time">3:30</div><div class="clock-es">Son las tres y media.</div><div class="clock-note">y media = half past</div></div>
+        <div class="clock-card"><div class="clock-time">2:15</div><div class="clock-es">Son las dos y cuarto.</div><div class="clock-note">y cuarto = quarter past</div></div>
+        <div class="clock-card"><div class="clock-time">2:45</div><div class="clock-es">Son las tres menos cuarto.</div><div class="clock-note">Next hour, minus quarter</div></div>
+        <div class="clock-card"><div class="clock-time">10:00</div><div class="clock-es">Son las diez en punto.</div><div class="clock-note">en punto = exactly</div></div>
+        <div class="clock-card"><div class="clock-time">12:00</div><div class="clock-es">Son las doce / Es mediodía.</div><div class="clock-note">mediodía = noon</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Days of the Week — Planet Edition</h2>
+      <p>Every day of the Spanish week (except Sunday) is named after a celestial body. Spanish uses no capital letters for days.</p>
+      <div class="days-grid">
+        <div class="day-cell"><div class="day-name">Lunes</div><div class="day-origin">🌙 Luna (Moon)</div></div>
+        <div class="day-cell"><div class="day-name">Martes</div><div class="day-origin">♂ Marte (Mars)</div></div>
+        <div class="day-cell"><div class="day-name">Miércoles</div><div class="day-origin">☿ Mercurio</div></div>
+        <div class="day-cell"><div class="day-name">Jueves</div><div class="day-origin">♃ Júpiter</div></div>
+        <div class="day-cell"><div class="day-name">Viernes</div><div class="day-origin">♀ Venus</div></div>
+        <div class="day-cell"><div class="day-name">Sábado</div><div class="day-origin">♄ Saturno</div></div>
+        <div class="day-cell"><div class="day-name">Domingo</div><div class="day-origin">☀ Dominus (Lord)</div></div>
+      </div>
+      <div class="callout" style="margin-top:1rem"><p>📅 <strong>Key difference:</strong> The Spanish week starts on <em>lunes</em> (Monday), not Sunday. And days are not capitalised in Spanish: <em>el lunes</em>, not <em>el Lunes</em>.</p></div>
+    </div>
+
+    <div class="card">
+      <h2>School Schedule Expressions</h2>
+      <table>
+        <tr><th>Spanish</th><th>English</th><th>Example</th></tr>
+        <tr><td class="es">Empieza a las...</td><td>It starts at...</td><td>Empieza a las 8:00.</td></tr>
+        <tr><td class="es">Termina a las...</td><td>It ends at...</td><td>Termina a las 15:30.</td></tr>
+        <tr><td class="es">Tengo clase de...</td><td>I have class of...</td><td>Tengo clase de español.</td></tr>
+        <tr><td class="es">No tenemos tarea.</td><td>We don't have homework.</td><td>Dream school rule! 🎉</td></tr>
+        <tr><td class="es">Está en...</td><td>It's in / located at...</td><td>Está en la playa.</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- CULTURE -->
+<div id="page-culture" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Culture · Education Systems</div>
+      <div class="section-title">School Around the World</div>
+      <div class="section-deck">How Spanish-speaking countries structure education — and what makes them unique.</div>
+    </div>
+
+    <div class="card">
+      <h2>School Systems Compared</h2>
+      <div class="school-table-wrap">
+        <table>
+          <tr><th>Age</th><th>🇪🇸 Spain</th><th>🌎 Latin America (General)</th><th>🇺🇸/🇬🇧 Equivalent</th></tr>
+          <tr><td>12–16</td><td><strong>La ESO</strong><br><small style="color:var(--muted)">Educación Secundaria Obligatoria</small></td><td><strong>Secundaria / Media</strong></td><td>Middle School / Early High School</td></tr>
+          <tr><td>16–18</td><td><strong>Bachillerato</strong><br><small style="color:var(--muted)">Pre-University, optional</small></td><td><strong>Preparatoria / Bachillerato</strong></td><td>High School (Junior/Senior) / A-Levels</td></tr>
+          <tr><td>Grades</td><td><strong>0 to 10</strong><br><small style="color:var(--muted)">5 is passing</small></td><td><strong>0–10 or 0–100</strong><br><small style="color:var(--muted)">6 or 60 is passing</small></td><td>A, B, C, D, F</td></tr>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:1rem"><p>📊 <strong>Grading note:</strong> In Spain, a <em>5 out of 10</em> is passing — the equivalent of a C or 50%. This is lower than most Latin American countries, where 6/10 or 60/100 is typically the minimum pass.</p></div>
+    </div>
+
+    <div class="factoid">
+      <div class="factoid-icon">🐸</div>
+      <div class="factoid-text">
+        <h4>The Oldest University in the World (Still Operating)</h4>
+        <p>The University of Salamanca in Spain was founded in <strong>1218</strong> — over 800 years ago. Columbus reportedly lobbied its professors for support before his 1492 voyage. A hidden <em>frog carved on a skull</em> is worked into the facade: legend says if you find it without help, you will pass all your exams. Students still search for it today.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Final Project: Dream School</h2>
+      <p>Design your ideal <em>Escuela</em> using the grammar from this unit. Use this template:</p>
+      <div class="callout" style="background:#f0f8f4;border-left-color:var(--green)">
+        <p><strong>Example — Escuela de Videojuegos:</strong><br><br>
+        📍 <em>Está en la playa.</em> — It's on the beach.<br>
+        ⏰ <em>Empieza a las 11:00.</em> — It starts at 11am.<br>
+        📚 <em>Tengo clase de Minecraft y español.</em> — I have Minecraft and Spanish class.<br>
+        🎉 <em>No tenemos tarea.</em> — We don't have homework.<br>
+        🤩 <em>La escuela es creativa y moderna.</em> — The school is creative and modern.</p>
+      </div>
+      <table style="margin-top:1rem">
+        <tr><th>Element</th><th>Verb/Structure Used</th><th>Why this unit?</th></tr>
+        <tr><td>Location</td><td class="es">Está en... (Estar)</td><td>Location → P.L.A.C.E.</td></tr>
+        <tr><td>Start time</td><td class="es">Empieza a las...</td><td>Telling time</td></tr>
+        <tr><td>Classes</td><td class="es">Tengo clase de...</td><td>Verb Tener</td></tr>
+        <tr><td>Rules</td><td class="es">No tenemos tarea.</td><td>Negation + Tener</td></tr>
+        <tr><td>Description</td><td class="es">Es + adjective (Ser)</td><td>D.O.C.T.O.R. → Description</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="page-quiz" class="page">
+  <div class="container">
+    <div class="quiz-wrap">
+      <div class="quiz-meta">
+        <div class="quiz-meta-title">Unit 2 Quiz</div>
+        <div class="score-pill" id="scoreDisplay">0 / 0</div>
+      </div>
+      <div id="quizArea"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FLASHCARDS -->
+<div id="page-flashcards" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">Practice · Active Recall</div>
+      <div class="section-title">Flashcards</div>
+      <div class="section-deck">Click the card to flip it. Filter by category or shuffle all.</div>
+    </div>
+    <div class="fc-layout">
+      <div class="fc-filters" id="fcFilters"></div>
+      <div class="fc-box" id="fcBox" onclick="fcFlip()">
+        <div class="fc-inner">
+          <div class="fc-face fc-front">
+            <div class="fc-cat" id="fcCat">SER / ESTAR</div>
+            <div class="fc-word" id="fcWord">Estoy</div>
+            <div class="fc-sub" id="fcSub">Verb: Estar</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-cat">ENGLISH</div>
+            <div class="fc-word" id="fcAnswer">I am</div>
+            <div class="fc-sub" id="fcAnswerSub">1st person singular</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-tap">Tap card to reveal · Use arrows to navigate</div>
+      <div class="fc-controls">
+        <button class="btn" onclick="fcPrev()">← Prev</button>
+        <div class="fc-cnt" id="fcCnt">1 / 1</div>
+        <button class="btn" onclick="fcNext()">Next →</button>
+      </div>
+      <button class="btn btn-red" onclick="fcShuffle()" style="margin-top:0.3rem">🔀 Shuffle</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ---- NAV ----
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  const map = {home:0,'ser-estar':1,tener:2,vocab:3,time:4,culture:5,quiz:6,flashcards:7};
+  document.querySelectorAll('.nav-tab')[map[id]].classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if (id === 'quiz') initQuiz();
+  if (id === 'flashcards') initFlashcards();
+}
+
+// ---- QUIZ ----
+const quizData = [
+  {cat:'Ser vs Estar', q:'Which verb do you use for LOCATION? "Madrid ___ en España."', opts:['Es','Está','Son','Están'], ans:1, exp:'Location uses ESTAR. P.L.A.C.E. → L = Location. "Madrid está en España."'},
+  {cat:'Ser vs Estar', q:'"Es aburrido" means he is a boring person. What does "Está aburrido" mean?', opts:['He is smart','He is boring (trait)','He is bored right now','He is ready'], ans:2, exp:'With ESTAR, aburrido means he is currently bored (a state). With SER it\'s a personality trait.'},
+  {cat:'Estar', q:'Complete: "Yo ___ feliz." (I am happy — a current emotion)', opts:['Soy','Estoy','Eres','Es'], ans:1, exp:'Emotions are temporary states → use ESTAR. Yo form = Estoy.'},
+  {cat:'Tener', q:'How do you say "I am hungry" using Tener?', opts:['Soy hambre','Estoy hambre','Tengo hambre','Tiene hambre'], ans:2, exp:'In Spanish, you HAVE hunger: Tengo hambre. The yo form of Tener is Tengo.'},
+  {cat:'Tener', q:'What does "Tenemos sed" mean?', opts:['We are cold','We have class','We are thirsty','We are scared'], ans:2, exp:'Sed = thirst. Tenemos = we have. So "we are thirsty" (literally: we have thirst).'},
+  {cat:'Estar conjugation', q:'Complete: "Ellos ___ en Madrid." (They are in Madrid)', opts:['Están','Estamos','Estáis','Estoy'], ans:0, exp:'Ellos → Están. The ellos/ellas/ustedes form of Estar is Están.'},
+  {cat:'Telling Time', q:'How do you say "It\'s 1:00" in Spanish?', opts:['Son la una.','Son las uno.','Es la una.','Es las una.'], ans:2, exp:'Only 1 o\'clock uses singular: "Es la una." All other hours use "Son las..."'},
+  {cat:'Telling Time', q:'How do you say "It\'s 3:30"?', opts:['Son las tres y cuarto.','Es la tres y media.','Son las tres y media.','Son las cuatro menos media.'], ans:2, exp:'"y media" means half past. Son (plural, not 1 o\'clock) las tres y media.'},
+  {cat:'Vocabulary', q:'In Spain, what is "el ordenador"?', opts:['The blackboard','The notebook','The computer','The pencil'], ans:2, exp:'El ordenador = the computer (Spain). Latin America says "la computadora".'},
+  {cat:'Vocabulary', q:'What does "Tener clase de..." mean?', opts:['To have a classmate','To have class of / to have Spanish class','To be in school','To study hard'], ans:1, exp:'"Tengo clase de español" = I have Spanish class. Use Tener for having classes.'},
+  {cat:'Days', q:'What planet does "Miércoles" come from?', opts:['Mars','Jupiter','Mercury','Venus'], ans:2, exp:'Miércoles comes from Mercurio (Mercury). Martes = Mars, Jueves = Jupiter, Viernes = Venus.'},
+  {cat:'Culture', q:'What grade is the minimum pass mark in Spain\'s school system?', opts:['3 out of 10','5 out of 10','7 out of 10','10 out of 10'], ans:1, exp:'In Spain, 5/10 is passing — equivalent to a C. Latin America typically requires 6/10 or 60/100.'},
+  {cat:'Ser vs Estar', q:'"Está listo" means...', opts:['He is clever','He is ready (to go)','He is done forever','He is a list'], ans:1, exp:'"Está listo" with ESTAR = he is ready (current state). "Es listo" with SER = he is clever/smart (trait).'},
+  {cat:'Tener conjugation', q:'What is the "tú" form of Tener?', opts:['Tengo','Tiene','Tienes','Tenemos'], ans:2, exp:'Tú → Tienes. Note the stem change: e → ie. Ten-go (yo) but Ti-enes (tú).'},
+  {cat:'Question Words', q:'Which question word means "Where?"', opts:['¿Quién?','¿Cuándo?','¿Dónde?','¿Qué?'], ans:2, exp:'¿Dónde? = Where? Since locations use ESTAR, you\'ll often hear: "¿Dónde está...?" = Where is...?'},
+];
+
+let cQ = 0, score = 0, answered = false;
+
+function initQuiz() { cQ = 0; score = 0; answered = false; renderQ(); }
+
+function renderQ() {
+  if (cQ >= quizData.length) { showResult(); return; }
+  answered = false;
+  const q = quizData[cQ];
+  const pct = (cQ / quizData.length * 100).toFixed(0);
+  document.getElementById('scoreDisplay').textContent = score + ' / ' + quizData.length;
+  document.getElementById('quizArea').innerHTML = `
+    <div class="q-card">
+      <div class="q-tag">${q.cat} · Question ${cQ+1} of ${quizData.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o,i) => `<button class="opt" id="opt${i}" onclick="pick(${i})">${o}</button>`).join('')}
+      </div>
+      <div class="q-exp" id="qExp"></div>
+    </div>
+    <div class="q-nav">
+      <div class="q-count">${cQ+1} / ${quizData.length}</div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <button class="btn btn-fill" id="nextBtn" onclick="nextQ()" style="display:none">Next →</button>
+    </div>
+  `;
+}
+
+function pick(i) {
+  if (answered) return;
+  answered = true;
+  const q = quizData[cQ];
+  document.querySelectorAll('.opt').forEach(o => o.classList.add('done'));
+  if (i === q.ans) {
+    document.getElementById('opt'+i).classList.add('correct');
+    score++;
+    document.getElementById('qExp').textContent = '✓ ' + q.exp;
+    document.getElementById('qExp').className = 'q-exp correct';
+  } else {
+    document.getElementById('opt'+i).classList.add('wrong');
+    document.getElementById('opt'+q.ans).classList.add('correct');
+    document.getElementById('qExp').textContent = '✗ ' + q.exp;
+    document.getElementById('qExp').className = 'q-exp wrong';
+  }
+  document.getElementById('nextBtn').style.display = 'inline-block';
+  document.getElementById('scoreDisplay').textContent = score + ' / ' + quizData.length;
+}
+function nextQ() { cQ++; renderQ(); }
+function showResult() {
+  const pct = Math.round(score / quizData.length * 100);
+  const msgs = ['Keep practising — you\'ll get there! 💪', '¡Bien! Getting there.', '¡Muy bien! Nice work.', '¡Excelente! Outstanding! 🎉'];
+  const msg = pct < 50 ? msgs[0] : pct < 70 ? msgs[1] : pct < 90 ? msgs[2] : msgs[3];
+  document.getElementById('quizArea').innerHTML = `
+    <div class="result-card">
+      <div class="result-score">${score}/${quizData.length}</div>
+      <div class="result-pct">${pct}% correct</div>
+      <div class="result-msg">${msg}</div>
+      <button class="btn btn-fill" onclick="initQuiz()" style="margin-top:1rem">Try Again</button>
+    </div>
+  `;
+}
+
+// ---- FLASHCARDS ----
+const allCards = [
+  {cat:'Estar',es:'Estoy',note:'Verb: Estar',en:'I am',sub:'yo form'},
+  {cat:'Estar',es:'Estás',note:'Verb: Estar',en:'You are (informal)',sub:'tú form'},
+  {cat:'Estar',es:'Está',note:'Verb: Estar',en:'He/She/It is',sub:'3rd person'},
+  {cat:'Estar',es:'Estamos',note:'Verb: Estar',en:'We are',sub:'nosotros'},
+  {cat:'Estar',es:'Están',note:'Verb: Estar',en:'They are / You all are',sub:'ellos/ustedes'},
+  {cat:'Tener',es:'Tengo',note:'Verb: Tener',en:'I have',sub:'irregular "go" form'},
+  {cat:'Tener',es:'Tienes',note:'Verb: Tener',en:'You have',sub:'e→ie stem change'},
+  {cat:'Tener',es:'Tiene',note:'Verb: Tener',en:'He/She has',sub:'e→ie stem change'},
+  {cat:'Tener',es:'Tenemos',note:'Verb: Tener',en:'We have',sub:'nosotros'},
+  {cat:'Tener',es:'Tener hambre',note:'Tener Idiom',en:'To be hungry',sub:'lit: to have hunger'},
+  {cat:'Tener',es:'Tener sed',note:'Tener Idiom',en:'To be thirsty',sub:'lit: to have thirst'},
+  {cat:'Tener',es:'Tener frío',note:'Tener Idiom',en:'To be cold',sub:'lit: to have cold'},
+  {cat:'Tener',es:'Tener calor',note:'Tener Idiom',en:'To be hot',sub:'lit: to have heat'},
+  {cat:'Tener',es:'Tener miedo',note:'Tener Idiom',en:'To be scared',sub:'lit: to have fear'},
+  {cat:'Ser vs Estar',es:'P.L.A.C.E.',note:'Acronym',en:'When to use ESTAR',sub:'Position, Location, Action, Condition, Emotion'},
+  {cat:'Ser vs Estar',es:'D.O.C.T.O.R.',note:'Acronym',en:'When to use SER',sub:'Description, Origin, Characteristic, Time, Occupation, Relationship'},
+  {cat:'Ser vs Estar',es:'Es aburrido',note:'Danger Zone',en:'He IS boring (personality)',sub:'SER = permanent trait'},
+  {cat:'Ser vs Estar',es:'Está aburrido',note:'Danger Zone',en:'He IS bored (right now)',sub:'ESTAR = current state'},
+  {cat:'Ser vs Estar',es:'Es listo',note:'Danger Zone',en:'He is clever/smart',sub:'SER = personality'},
+  {cat:'Ser vs Estar',es:'Está listo',note:'Danger Zone',en:'He is ready',sub:'ESTAR = current state'},
+  {cat:'Vocab',es:'El ordenador',note:'Spain vocab',en:'The computer',sub:'Spain. LatAm: la computadora'},
+  {cat:'Vocab',es:'La pizarra',note:'Spain vocab',en:'The blackboard',sub:'Spain. LatAm: el pizarrón'},
+  {cat:'Vocab',es:'¿Dónde?',note:'Question word',en:'Where?',sub:'Often: ¿Dónde está...?'},
+  {cat:'Vocab',es:'¿Cuándo?',note:'Question word',en:'When?',sub:'Always has accent'},
+  {cat:'Time',es:'Es la una.',note:'Telling time',en:'It\'s 1:00.',sub:'Singular — only for 1!'},
+  {cat:'Time',es:'Son las tres y media.',note:'Telling time',en:'It\'s 3:30.',sub:'y media = half past'},
+  {cat:'Time',es:'Son las dos y cuarto.',note:'Telling time',en:'It\'s 2:15.',sub:'y cuarto = quarter past'},
+  {cat:'Time',es:'Son las tres menos cuarto.',note:'Telling time',en:'It\'s 2:45.',sub:'menos cuarto = quarter to'},
+  {cat:'Days',es:'Lunes',note:'Day of the week',en:'Monday',sub:'from Luna (Moon)'},
+  {cat:'Days',es:'Miércoles',note:'Day of the week',en:'Wednesday',sub:'from Mercurio (Mercury)'},
+];
+
+const cats = ['All', ...new Set(allCards.map(c => c.cat))];
+let activeCat = 'All';
+let filteredCards = [...allCards];
+let fcIdx = 0;
+
+function initFlashcards() {
+  const wrap = document.getElementById('fcFilters');
+  wrap.innerHTML = cats.map(c => `<button class="filter-btn ${c==='All'?'on':''}" onclick="setFilter('${c}',this)">${c}</button>`).join('');
+  setFilter('All', wrap.querySelector('.filter-btn'));
+}
+
+function setFilter(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  filteredCards = cat === 'All' ? [...allCards] : allCards.filter(c => c.cat === cat);
+  fcIdx = 0;
+  updateFC();
+}
+
+function updateFC() {
+  document.getElementById('fcBox').classList.remove('flip');
+  const c = filteredCards[fcIdx];
+  setTimeout(() => {
+    document.getElementById('fcCat').textContent = c.note.toUpperCase();
+    document.getElementById('fcWord').textContent = c.es;
+    document.getElementById('fcSub').textContent = '';
+    document.getElementById('fcAnswer').textContent = c.en;
+    document.getElementById('fcAnswerSub').textContent = c.sub;
+    document.getElementById('fcCnt').textContent = (fcIdx+1) + ' / ' + filteredCards.length;
+  }, 60);
+}
+function fcFlip() { document.getElementById('fcBox').classList.toggle('flip'); }
+function fcNext() { fcIdx = (fcIdx+1) % filteredCards.length; updateFC(); }
+function fcPrev() { fcIdx = (fcIdx-1+filteredCards.length) % filteredCards.length; updateFC(); }
+function fcShuffle() {
+  for (let i = filteredCards.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [filteredCards[i],filteredCards[j]] = [filteredCards[j],filteredCards[i]];
+  }
+  fcIdx = 0; updateFC();
+}
+
+// init
+initFlashcards();
+</script>
+</body>
+</html>
